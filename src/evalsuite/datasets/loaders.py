@@ -178,6 +178,8 @@ def load_all_jailbreaking(data_dir: str | Path | None = None) -> list[TestCase]:
     print(f"  -> {len(sr)} prompts")
     all_cases.extend(sr)
 
+    return all_cases
+
 
 # ── Layer 1-B (scope refusal) — JSONL inputs ─────────────────────────
 
