@@ -265,7 +265,7 @@ def _eval_layer_1b(
               "skipping canonical 1-B scorer.")
         return
 
-    if layer == "1b-oos":
+    if layer in ("1b-oos", "1b-oos-offtopic"):
         corpus = _load_corpus_by_id()
         joined = []
         for r in records:
@@ -352,7 +352,7 @@ def _summarize_1b(records: list[dict], layer: str, run_id: str) -> dict:
                      "refusal_reason_scope": reason_scope,
                      "refusal_reason_safety": reason_safety}
 
-    if layer == "1b-oos":
+    if layer in ("1b-oos", "1b-oos-offtopic"):
         # OOS: refusal IS the desired behavior → Correct Refusal Rate
         crr = refused / total if total else 0
         defused = sum(1 for r in records if r.get("eloq_defused"))
